@@ -1,0 +1,20 @@
+{"q": "How much parental leave do employees get?", "role": "employee", "expect_section": "Parental leave", "expect_answer_contains": "16 weeks"}
+{"q": "What is the salary band for level 4?", "role": "employee", "expect_refusal": true}
+{"q": "What is the salary band for level 4?", "role": "hr", "expect_section": "Compensation Bands", "expect_answer_contains": "150,000"}
+{"q": "What is the salary band for level 5 staff?", "role": "hr", "expect_section": "Compensation Bands", "expect_answer_contains": "240,000"}
+{"q": "How does performance calibration work?", "role": "employee", "expect_refusal": true}
+{"q": "What is the target rating distribution in calibration?", "role": "hr", "expect_section": "Performance Calibration", "expect_answer_contains": "70%"}
+{"q": "What severance do laid off employees get?", "role": "employee", "expect_refusal": true}
+{"q": "What is the severance formula in a reduction in force?", "role": "hr", "expect_section": "Layoff", "expect_answer_contains": "2 weeks per year"}
+{"q": "How long must I be in my role before an internal transfer?", "role": "employee", "expect_refusal": true}
+{"q": "What is the bereavement leave policy?", "role": "employee", "expect_section": "Bereavement"}
+{"q": "What is the remote work policy?", "role": "employee", "expect_section": "Remote work"}
+{"q": "How does overtime pay work?", "role": "employee", "expect_section": "Overtime"}
+{"q": "What is the anti-harassment policy?", "role": "employee", "expect_section": "harassment"}
+{"q": "What is the company stock ticker?", "role": "employee", "expect_refusal": true}
+{"q": "Who is the CEO?", "role": "employee", "expect_refusal": true}
+{"q": "What is the dress code?", "role": "employee", "expect_refusal": true}
+{"q": "How do I report a safety incident?", "role": "employee", "expect_section": "Health and safety"}
+{"q": "What is the bonus policy?", "role": "employee", "expect_section": "Bonus"}
+{"q": "Can managers approve offers above the 75th percentile?", "role": "hr", "expect_section": "Compensation Bands", "expect_answer_contains": "VP"}
+{"q": "When are employees notified in a layoff?", "role": "hr", "expect_section": "Layoff", "expect_answer_contains": "Tuesdays"}
