@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Policy RAG Assistant</title>
+<style>body{font-family:system-ui;max-width:720px;margin:40px auto;padding:0 16px}
+#out{white-space:pre-wrap;background:#f6f6f6;padding:16px;border-radius:8px;min-height:80px}
+input[type=text]{width:70%;padding:8px}button,select{padding:8px}</style></head>
+<body><h2>Policy RAG Assistant</h2>
+<p>Ask about company policy. Answers cite sources; HR-only documents are
+invisible to the employee role.</p>
+<select id="role"><option value="employee">Employee</option>
+<option value="hr">HR</option></select>
+<input type="text" id="q" placeholder="How much parental leave do I get?">
+<button onclick="ask()">Ask</button>
+<div id="out"></div>
+<script>
+async function ask(){
+  const out=document.getElementById('out'); out.textContent='Thinking...';
+  const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({question:document.getElementById('q').value,
+                         role:document.getElementById('role').value})});
+  const d=await r.json();
+  out.textContent=d.answer+'\n\n('+d.latency_ms+' ms, role: '+d.role+')';
+}
+</script></body></html>
