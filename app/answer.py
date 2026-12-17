@@ -20,9 +20,25 @@ Excerpts:
 {context}
 
 Question: {question}"""
+    import os
+    if os.environ.get("GEMINI_API_KEY"):
+        try:
+            return _gemini_direct(prompt, os.environ["GEMINI_API_KEY"])
+        except Exception:
+            return "Generation is temporarily unavailable; please retry."
     out = subprocess.run([sys.executable, str(HELPER)], input=prompt,
                          capture_output=True, text=True, timeout=120)
     return out.stdout.strip() or "Generation is temporarily unavailable; please retry."
+
+def _gemini_direct(prompt: str, key: str) -> str:
+    import json, urllib.request
+    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode()
+    req = urllib.request.Request(
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        data = json.load(r)
+    return data["candidates"][0]["content"]["parts"][0]["text"].strip()
 
 if __name__ == "__main__":
     idx = Index(load_corpus(Path(__file__).parent.parent / "data"))
