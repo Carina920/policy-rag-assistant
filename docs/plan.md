@@ -32,3 +32,4 @@
 - [ ] AWS部署、runbook、eval扩到50题
 - [x] FastAPI服务 /ask /health + 前端页面，延迟约1-1.6s
 - [x] Runbook + Dockerfile + 本地 git commit（待 push 到 GitHub）
+- [x] 代码已推到 GitHub（16个文件，2026-12-16晚）
