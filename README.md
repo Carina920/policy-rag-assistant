@@ -3,7 +3,8 @@
 Citation-grounded RAG over enterprise policy documents, with role-based
 access control, refusal on ungrounded questions, and an eval suite.
 
-Status: in progress (started 2026-12-16)
+**Live demo:** https://policy-rag-assistant-eight.vercel.app/  
+Try the salary-band question as Employee (refused) vs HR (answered with citation).
 
 ## Stack
 - Python + FastAPI backend (`app/main.py`), single-page web UI (`frontend/`)
